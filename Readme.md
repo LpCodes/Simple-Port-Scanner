@@ -1,61 +1,70 @@
-# Simple Port Scanner
+# Simple Port Scanner (Learning Tool)
 
-A lightweight Python-based port scanner for cybersecurity reconnaissance. Scans a target IP for open ports within a specified range and saves results to a JSON file. Ideal for learning about network security and ethical hacking.
+A lightweight, multi-threaded Python-based port scanner built explicitly for **learning** networking fundamentals, TCP socket programming, and concurrency in Python. 
+
+While heavy-duty tools like Nmap are industry standard for advanced network reconnaissance, building and studying this application helps learners understand what happens underneath the hood of network scanners.
+
+## Purpose & Learning Goals
+- **TCP Socket Programming:** Learn how Python's built-in `socket` library establishes raw TCP connections using `connect_ex()`.
+- **Concurrency & Performance:** Understand how `concurrent.futures` (ThreadPoolExecutor) accelerates network I/O operations compared to slow sequential scanning.
+- **Input Handling & Validation:** Practice robust validation for hostnames, IP addresses, and standard TCP port ranges (1–65535).
+- **Data Serialization:** Learn how to structure and export runtime results to JSON for automation or logging.
 
 ## Features
+- Multi-threaded scanning for high speed across port ranges
+- Supports both domain names (e.g., `scanme.nmap.org`) and raw IP addresses
+- Automatically saves structured scan reports to `scan_results.json`
+- Clean, dependency-free Python implementation (uses standard library only)
 
-Scans a target IP for open ports in a user-defined range
-Saves scan results to scan_results.json
-Basic input validation for IP and port range
-Simple, procedural code without classes
-Handles interruptions gracefully
+## Requirements
+- Python 3.6+
+- No external packages required
 
-##  Requirements
+## Installation & Usage
 
-Python 3.6+
-No external dependencies
+1. Clone or download the repository:
+   ```bash
+   git clone <your-repo-url>
+   cd Simple-Port-Scanner
+   ```
 
-##  Installation
+2. Run the script:
+   ```bash
+   python port_scanner.py
+   ```
 
-Clone the repository:git clone <your-repo-url>
-cd port-scanner
+3. Follow the interactive prompts:
+   - Enter a target IP or domain name.
+   - Enter start and end ports (e.g., `1` to `1024`).
 
-
-Run the script:python port_scanner.py
-
-
-
-## Usage
-Run the script and follow the prompts:
-
-Enter the target IP address (e.g., 192.168.1.1 or a public IP like scanme.nmap.org for testing).
-Specify the start and end ports (e.g., 1-1024).
-The scanner will check each port and report if it’s open or closed.
-Results are saved to scan_results.json.
-
-## Important: Only scan hosts you have permission to test. Unauthorized scanning may be illegal.
-Example
-$ python port_scanner.py
-Simple Port Scanner
-Enter target IP address: scanme.nmap.org
+## Example Output
+```text
+========================================
+      Python Educational Port Scanner
+========================================
+Enter target IP address or domain: scanme.nmap.org
 Enter start port (1-65535): 20
 Enter end port (1-65535): 80
-Scanning scanme.nmap.org from port 20 to 80...
-Port 20: CLOSED
-Port 21: CLOSED
-Port 22: OPEN
-Port 23: CLOSED
-...
-Port 80: OPEN
 
-Open ports: [22, 80]
-Results saved to scan_results.json
+[*] Target Resolved: scanme.nmap.org -> 45.33.32.156
+[*] Scanning ports 20 to 80 using multi-threading...
+[OPEN] Port 22
+[OPEN] Port 80
 
-##  Contributing
-Feel free to fork the repository and submit pull requests for improvements, such as adding multi-threading, custom port lists, or enhanced output formats.
+========================================
+              SCAN SUMMARY
+========================================
+Target: scanme.nmap.org (45.33.32.156)
+Scanned Ports: 61
+Time Taken: 1.42 seconds
+Open Ports Found: [22, 80]
+========================================
+
+[+] Results successfully saved to scan_results.json
+```
+
+## Important Ethical Disclaimer
+This tool is strictly for **educational purposes** and learning network programming. Only scan targets that you own or have explicit written permission to test. Unauthorized port scanning is illegal and violates network policies.
 
 ## License
 MIT License
-
-## Disclaimer
-This tool is for educational purposes only. Use it responsibly and only on systems you have explicit permission to scan. Unauthorized port scanning is illegal in many jurisdictions.
